@@ -1,0 +1,16 @@
+package com.backend.entity;
+
+public enum Permission {
+    TICKET_CREATE,
+    TICKET_ASSIGN,
+    TICKET_STATUS,
+    TICKET_VIEWALL,
+    TICKET_VIEWBYID,
+    TICKET_UPDATE,
+    TICKET_DELETE,
+    COMMENT_CREATE,
+    COMMENT_GETALL,
+    COMMENT_DELETE
+
+
+}
