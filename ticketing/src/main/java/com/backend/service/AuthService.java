@@ -58,10 +58,10 @@ public class AuthService {
     public User register(User user) {
         user.setPassword(encoder.encode(user.getPassword()));
 
-        // ALWAYS set a fallback default role if the frontend doesn't send one
-        if (user.getRole() == null) {
-            user.setRole(Role.EMPLOYEE);
-        }
+        // SECURE: Force all new external registrations to be standard Employees!
+        // This completely prevents attackers from sending {"role": "ADMIN"}
+        user.setRole(Role.EMPLOYEE);
+        
         return usersRepository.save(user);
     }
     
